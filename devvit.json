@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "snntest20250911b",
+  "permissions": {
+    "realtime": true
+  },
+  "menu": {
+    "items": [
+      {
+        "description": "create a new hi5 dx post",
+        "endpoint": "/internal/on/menu/new-post",
+        "label": "[hi5] New Post",
+        "location": "subreddit"
+      }
+    ]
+  },
+  "post": {"entrypoints": {"default": {"inline": true}}},
+  "server": {},
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  }
+}

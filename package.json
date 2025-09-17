@@ -1,0 +1,33 @@
+{
+  "author": "Stephen Niedzielski <stephen@oidoid.com> (https://oidoid.com)",
+  "description": "",
+  "devDependencies": {
+    "@biomejs/biome": "2.2.4",
+    "@devvit/web": "0.12.1-next-2025-09-17-15-21-23-c6821c29e.0",
+    "@types/node": "22.6.2",
+    "devvit": "0.12.1-next-2025-09-17-15-21-23-c6821c29e.0",
+    "esbuild": "0.25.9",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "license": "BSD-3-Clause",
+  "name": "hi5dx-dev",
+  "private": true,
+  "scripts": {
+    "build": "tools/build.ts",
+    "clean": "rm -rf dist public/*.js*",
+    "devvit:playtest": "sh -c 'devvit playtest --log-runtime \"$@\"|grep --invert --line-buffered \"\\[api\\]\"' --",
+    "format": "npm run formatter -- --fix",
+    "formatter": "biome check --error-on-warnings",
+    "playtest": "sh -c 'trap \"kill 0\" exit; npm start& tools/build.ts --watch& npm run devvit:playtest -- \"$@\"& wait' --",
+    "start": "tools/build.ts --local --watch",
+    "test": "npm run test:format && npm run test:types && npm run test:unit",
+    "test:format": "npm run formatter",
+    "test:types": "tsc --build",
+    "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test **/*.test.ts"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
