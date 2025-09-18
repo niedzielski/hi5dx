@@ -3,9 +3,10 @@
   "description": "",
   "devDependencies": {
     "@biomejs/biome": "2.2.4",
-    "@devvit/web": "0.12.1-next-2025-09-17-15-21-23-c6821c29e.0",
+    "@devvit/public-api": "file:../../devvit/packages/public-api",
+    "@devvit/web": "file:../../devvit/packages/web",
     "@types/node": "22.6.2",
-    "devvit": "0.12.1-next-2025-09-17-15-21-23-c6821c29e.0",
+    "devvit": "file:../../devvit/packages/devvit",
     "esbuild": "0.25.9",
     "typescript": "5.9.2"
   },
@@ -13,12 +14,12 @@
     "node": ">=22.6"
   },
   "license": "BSD-3-Clause",
-  "name": "hi5dx-dev",
+  "name": "hi5dx",
   "private": true,
   "scripts": {
     "build": "tools/build.ts",
     "clean": "rm -rf dist public/*.js*",
-    "devvit:playtest": "sh -c 'devvit playtest --log-runtime \"$@\"|grep --invert --line-buffered \"\\[api\\]\"' --",
+    "devvit:playtest": "devvit playtest --log-runtime",
     "format": "npm run formatter -- --fix",
     "formatter": "biome check --error-on-warnings",
     "playtest": "sh -c 'trap \"kill 0\" exit; npm start& tools/build.ts --watch& npm run devvit:playtest -- \"$@\"& wait' --",

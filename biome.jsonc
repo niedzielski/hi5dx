@@ -6,8 +6,6 @@
     "enabled": true,
     "indentStyle": "space"
   },
-  // to-do: why does useIgnoreFile not work?
-  //"files": {"includes": ["**", "!dist/**", "!public/*.js"]},
   "html": {"formatter": {"enabled": true}},
   "javascript": {
     "formatter": {

@@ -3,11 +3,11 @@ import type {UUID} from './uuid.ts'
 export type ErrorResponse = {error: string; status: number}
 
 export type CursorUpdateRequest = {
+  click: boolean
+  color: number
+  uuid: UUID
   x: number
   y: number
-  click: boolean
-  uuid: UUID
-  rgb: string
 }
 export type CursorUpdateResponse = Record<never, never>
 

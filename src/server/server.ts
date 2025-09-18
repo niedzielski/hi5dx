@@ -56,15 +56,15 @@ async function onCursorUpdate(
   const msg = await readJSON<CursorUpdateRequest>(req)
   if (!context.postId) throw Error('no post ID')
   if (!context.userId) throw Error('no user ID')
-  await realtime.send(context.postId, {
+  await realtime.send<RealtimeMessage>(context.postId, {
     t2: context.userId,
     type: 'CursorUpdate',
     uuid: msg.uuid,
     click: msg.click,
     x: msg.x,
     y: msg.y,
-    rgb: msg.rgb
-  } satisfies RealtimeMessage) // todofixme to take template
+    color: msg.color
+  })
   return {}
 }
 
